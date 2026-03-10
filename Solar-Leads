@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Texas Solar Contract Exit</title>
+<style>
+  body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f0f4f8; color:#1a1a1a; margin:0; }
+  .container { max-width: 720px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+
+  section { padding: 50px 30px; text-align:center; }
+  .hero { background: linear-gradient(135deg,#f39c12,#f1c40f); color:#fff; }
+  .form-section { background: #ffffff; }
+  .testimonials-section { background: #f9fafb; }
+  .footer { background:#ececec; font-size:14px; color:#555; }
+
+  h1 { font-size:32px; margin-bottom:20px; }
+  p { font-size:17px; line-height:1.6; max-width:600px; margin:0 auto; }
+
+  form { display:flex; flex-direction:column; align-items:stretch; margin-top:20px; }
+  label { margin-top:15px; font-weight:600; color:#2c3e50; text-align:left; }
+  input { margin-top:5px; padding:14px; border:1px solid #ccc; border-radius:8px; font-size:16px; }
+  button { margin-top:25px; padding:16px; font-size:18px; background:linear-gradient(90deg,#bf0a30,#0c2c87); color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:bold; transition:0.3s; }
+  button:hover { background:linear-gradient(90deg,#0c2c87,#bf0a30); }
+  .success { color:green; margin-top:15px; display:none; font-weight:bold; text-align:center; }
+
+  .testimonials { display:flex; flex-direction:column; gap:15px; margin-top:20px; }
+  .testimonial { background:#fff; padding:20px; border-left:5px solid #f1c40f; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.05); text-align:left; }
+  .testimonial p { font-size:15px; color:#333; }
+  .testimonial span { display:block; margin-top:8px; font-weight:bold; color:#2c3e50; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>End or Replace Your Solar Contract in Texas</h1>
+    <p>Helping Texas homeowners switch or cancel their solar contracts safely and quickly — no hidden fees.</p>
+  </section>
+
+  <!-- Form -->
+  <section class="form-section">
+    <form id="leadForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required placeholder="John Doe">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required placeholder="you@example.com">
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" required placeholder="(123) 456-7890">
+
+      <label for="address">Address</label>
+      <input type="text" id="address" required placeholder="123 Main St">
+
+      <label for="zip">ZIP Code</label>
+      <input type="text" id="zip" required placeholder="75001">
+
+      <label for="solar_provider">Current Solar Provider</label>
+      <input type="text" id="solar_provider" placeholder="Sunrun, Vivint, etc.">
+
+      <button type="submit">Check My Solar Options</button>
+      <div class="success" id="successMessage">Thank you! We’ll be in touch shortly.</div>
+    </form>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"Canceling my solar contract was so simple! They guided me every step of the way."</p>
+        <span>– Sarah, Dallas, TX</span>
+      </div>
+      <div class="testimonial">
+        <p>"Switching to a better solar provider in Austin was hassle-free. Highly recommend this service."</p>
+        <span>– Miguel, Austin, TX</span>
+      </div>
+      <div class="testimonial">
+        <p>"Houston homeowners, this service saved me money and stress. Fast and professional."</p>
+        <span>– Linda, Houston, TX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="footer">
+    <p>We respect your privacy – no spam, no obligations.</p>
+  </section>
+
+</div>
+
+<script>
+const form = document.getElementById('leadForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    address: document.getElementById('address').value,
+    zip: document.getElementById('zip').value,
+    solar_provider: document.getElementById('solar_provider').value
+  };
+
+  try {
+    const response = await fetch('YOUR_GOOGLE_WEB_APP_URL', { // <-- Replace with your deployed Apps Script Web App URL
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: { 'Content-Type': 'application/json' }
+    });
+
+    if (response.ok) {
+      document.getElementById('successMessage').style.display = 'block';
+      form.reset();
+    } else {
+      alert('Error submitting form. Please try again.');
+    }
+  } catch (error) {
+    alert('Error submitting form. Please try again.');
+  }
+});
+</script>
+
+</body>
+</html>
